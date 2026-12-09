@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reelmark"
+version = "1.0.0"
+description = "Review and annotation player for VFX and CGI dailies"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.5", "numpy>=1.24", "opencv-python>=4.8"]
+
+[project.optional-dependencies]
+full = ["OpenEXR>=3.2", "opencolorio>=2.2", "imageio-ffmpeg>=0.4", "Pillow>=10"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+reelmark = "reelmark.app:main"
+
+[tool.setuptools.packages.find]
+include = ["reelmark*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "B", "I"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
